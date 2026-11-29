@@ -1,0 +1,22 @@
+SEVIATANO EQ - DSP core tests
+[1] Design sanity: every type/slope/Q/gain/fs is finite and stable
+    211200 designs checked
+[2] Nyquist limits
+[3] Frequency response vs. analog targets
+    16 kHz bell @44.1k, max deviation from analog: matched 1.29 dB, bilinear 7.79 dB
+[4] Engine output == displayed curve (impulse responses through EQEngine)
+    worst deviation engine vs curve: 0.0001 dB (incl. one run with all 24 bands)
+[5] Stereo / Left / Right / Mid / Side placement
+[6] Solo / Mute / Bypass / Enable
+[7] Dynamic EQ (internal detector and external sidechain)
+    loud tone: -9.00 dB (offset -9.00) | quiet tone: 0.00 dB
+[8] Automation: smoothing, crossfades, random blocks, no NaN / clicks
+    max |2nd difference| during abrupt automation: 0.0019 (click threshold 0.02)
+    stress run peak output 1.99 (input 0.1 noise, many resonant boosts)
+[9] Sample-rate changes
+[10] FFT analyser, auto gain, EQ match
+    EQ match found 2 bands: [2496 Hz +5.4 dB Q1.30] [180 Hz -4.4 dB Q0.92]
+[11] CPU benchmark
+    24 bands (8 of them 96 dB/oct, 6 dynamic), stereo 48 kHz: 2.02% of one core (0.202 s for 10 s)
+
+424417 checks, 0 failures

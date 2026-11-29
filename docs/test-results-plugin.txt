@@ -1,0 +1,33 @@
+SEVIATANO EQ - plugin tests
+[P1] Flat plugin is bit-transparent, bell +12 dB measures +12 dB
+[P2] Every filter type / slope through the full plugin path matches the drawn curve
+     oversampling 1x: worst plugin-vs-curve deviation 0.0050 dB
+     oversampling 2x: worst plugin-vs-curve deviation 0.0053 dB
+     oversampling 4x: worst plugin-vs-curve deviation 0.0054 dB
+[P3] 24 bands active at once
+[P4] Host automation stress: random parameters every block, random block sizes (incl. > prepared)
+     3000 blocks, peak 27.70, finite=1
+[P5] Sample rates 44.1k-192k, oversampling latency, 30 kHz band, latency-compensated bypass
+     OS 1x: internal 44.1 kHz, latency 0 smp, 30 kHz bell seen at 16 kHz: 12.29 dB (curve 12.29 dB)  [clamped to Nyquist limit]
+     OS 2x: internal 88.2 kHz, latency 4 smp, 30 kHz bell seen at 16 kHz: 9.14 dB (curve 9.14 dB)
+     OS 4x: internal 176.4 kHz, latency 6 smp, 30 kHz bell seen at 16 kHz: 8.22 dB (curve 8.22 dB)
+     OS 8x: internal 352.8 kHz, latency 6 smp, 30 kHz bell seen at 16 kHz: 8.06 dB (curve 8.06 dB)
+[P6] Auto Gain and Gain Match
+     white noise through +9 dB shelf: no comp +8.82 dB | auto gain +2.82 dB (comp -5.99) | gain match +0.00 dB (comp -8.82)
+[P7] Save / restore state, A/B, factory + user presets
+     15 factory presets loaded and processed
+[P8] Undo / Redo through the UndoManager
+[P9] External sidechain bus and mono bus layout
+     quiet input + loud sidechain: -9.00 dB | loud input + silent sidechain: -0.01 dB
+[P10] Editor: GUI workflow (mouse on the graph, selection, copy/paste/delete) and screenshots
+     screenshots written to docs/screenshots
+[P11] Loading the compiled VST3 binary through a VST3 host: SeviatanoEQ_artefacts/Release/VST3/Seviatano EQ.vst3
+     found: "Seviatano EQ" by Seviatano, category "Fx|EQ", 0 in / 0 out
+     415 automatable parameters exposed to the host
+     instance buses: 2 in / 2 out (main 2 ch + sidechain 0 ch)
+     hosted VST3 processes audio: bell -8 dB @2.5 kHz measured -8.000 dB
+     state saved by instance 1 restored in instance 2: -8.000 dB
+[P12] Exporting factory presets as .sevq files to Presets
+     14 preset files written and verified
+
+737 checks, 0 failures
